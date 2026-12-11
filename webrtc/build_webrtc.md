@@ -333,31 +333,7 @@ ls -lh out/Debug_arm64/obj/libwebrtc.a
 命令如下。此配置保留为参考。
 
 ``` bash
-gn gen out/Debug_arm64 --args='
-is_debug=false
-target_os="linux"
-target_cpu="arm64"
-use_gio=false
-use_glib=false
-rtc_build_examples=false
-rtc_include_tests=false
-rtc_use_pipewire=false
-rtc_use_x11=false
-rtc_use_dummy_audio_file_devices=true
-rtc_include_pulse_audio=false
-rtc_build_tools=false
-rtc_build_embedded=true
-use_custom_libcxx=false
-treat_warnings_as_errors=false
-is_clang=false
-rtc_build_ssl=false
-rtc_enable_libevent=false
-rtc_ssl_root="/mnt/dev_data/webrtc_code_copy/openssl/install/root/usr"
-use_rtti=true
-rtc_libvpx_build_vp9=false
-rtc_enable_grpc=false
-rtc_enable_protobuf=false
-'
+gn gen out/Debug_arm64 --args='is_debug=false target_os="linux" target_cpu="arm64" use_gio=false use_glib=false rtc_build_examples=false rtc_include_tests=false rtc_use_pipewire=false rtc_use_x11=false rtc_use_dummy_audio_file_devices=true rtc_include_pulse_audio=false rtc_build_tools=false rtc_build_embedded=true use_custom_libcxx=false treat_warnings_as_errors=false is_clang=false rtc_build_ssl=false rtc_enable_libevent=false rtc_ssl_root="/home/dev/work/media/webrtc_arm/openssl/install/root/usr" use_rtti=true rtc_libvpx_build_vp9=false rtc_enable_grpc=false rtc_enable_protobuf=false'
 ```
 
 编译：
