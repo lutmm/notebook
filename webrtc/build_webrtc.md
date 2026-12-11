@@ -330,7 +330,7 @@ ls -lh out/Debug_arm64/obj/libwebrtc.a
 ## 7. M115 定制化编译配置（原始记录）
 
 原始记录中的 M115 GN
-命令如下。此配置保留为参考，**其中存在疑似拼写/语法错误，必须先按下一节检查后再执行**。
+命令如下。此配置保留为参考。
 
 ``` bash
 gn gen out/Debug_arm64 --args='
@@ -369,35 +369,6 @@ ninja -C ./out/Debug_arm64 -j 8 -v
 ------------------------------------------------------------------------
 
 ## 8. GN 配置检查与注意事项
-
-原始命令中有一些参数写法值得重点检查：
-
-  --------------------------------------------------------------------------------------
-  原始写法                            问题 / 建议
-  ----------------------------------- --------------------------------------------------
-  `target_os= "linux"`                建议写成 `target_os="linux"`
-
-  `rtc_build_examples-false`          应检查并改为赋值形式 `rtc_build_examples=false`
-
-  `treat_warnings_as_errors-false`    应检查并改为 `treat_warnings_as_errors=false`
-
-  `rt_include_pulse_audio=false`      疑似漏写 `rtc_` 前缀；需用 `gn args` /
-                                      `gn args --list` 核实 M115 中的实际参数名
-
-  `rtc_build_ssl-false`               应检查并改为 `rtc_build_ssl=false`
-
-  `rtc_enable_grpc = false`           GN 中通常使用 `rtc_enable_grpc=false`
-
-  `rtc_enable_protobuf = false`       GN 中通常使用 `rtc_enable_protobuf=false`
-
-  `is_clang=false`                    与 Chromium/WebRTC 常见 Linux
-                                      构建工具链配置不同；交叉编译时应确认是否具备对应
-                                      GCC 工具链和完整 sysroot
-
-  `rtc_ssl_root=...`                  需确认 M115 源码中确实定义并使用该 GN 参数
-
-  `rtc_build_embedded=true`           需确认该参数在当前 M115 源码分支中存在
-  --------------------------------------------------------------------------------------
 
 ### 8.1 检查参数是否存在
 
